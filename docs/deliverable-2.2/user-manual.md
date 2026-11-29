@@ -3,13 +3,13 @@
 ## Install and start
 
 1. Install JDK 17 and Apache Maven. Check that `java -version` and `mvn -version` work in your terminal and that Maven is using Java 17.
-2. Clone `https://github.com/isad07/JWToffline.git`, enter the `JWToffline` folder, and run `git checkout ITR2.2`.
+2. Clone `https://github.com/isad07/JWToffline.git`, enter the `JWToffline` folder, and run `git checkout main` to use the corrected Deliverable 2.2 build.
 3. Run `mvn javafx:run`. The first Maven run downloads the dependencies. The app processes tokens locally once it opens.
 4. To run the tests and build the JAR, use `mvn clean verify`. Open `target/site/jacoco/index.html` for line coverage.
 
 ## Home and recent tokens
 
-Use the Home cards or the left sidebar to open Decode, Encode, Verify, or Workspace. Home lists up to 20 distinct tokens you decoded, generated, or successfully verified in the current session, newest first. Double-click a recent token to reopen it in Decode. Use Workspace to keep tokens across sessions.
+Use the Home cards or the left sidebar to open Decode, Encode, Verify, or Workspace. Home lists up to 20 distinct tokens you decoded, generated, or successfully verified in the current session, newest first. To reopen one in Decode, focus **Recent tokens**, select a row with the keyboard, and press **Enter**. You can also double-click the row. Use Workspace to keep tokens across sessions.
 
 ## Decode a token
 

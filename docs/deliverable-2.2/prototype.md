@@ -2,6 +2,7 @@
 
 ## Changes since Deliverable 2.1
 
+- Home reopens the selected recent token in Decode when the user presses Enter with the list focused. Double-click also opens the token.
 - Decode displays the algorithm and the number of encoded signature characters. Empty signatures are labeled as such.
 - Encode reports JSON syntax positions where available, so the input can be corrected before signing.
 - Workspace shows a warning on startup when the saved data cannot be read. It starts empty and keeps a copy of the damaged file when possible.
@@ -18,3 +19,7 @@ The images were captured from the running JavaFX app on Windows at 1100 × 720 u
 3. [Encode](screenshots/03-encode.png) shows an HS256 token generated from the test subject `itr22-demo`.
 4. [Verify](screenshots/04-verify.png) shows the Payments token verified using the bundled demonstration secret.
 5. [Workspace](screenshots/05-workspace.png) shows the renamed Restart test entry and the confirmation after deleting the Expired QA sample from the temporary test workspace.
+
+## Keyboard verification
+
+TC-062 captured the [selected demo token on Home](screenshots/06-home-recent-selected.png) and the [same token in Decode after pressing Enter](screenshots/07-decode-after-enter.png).

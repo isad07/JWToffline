@@ -11,18 +11,18 @@ JUnit covers the core and workspace logic, including fixed-input JWT cases, RSA 
 
 ## Execution evidence
 
-On November 28, 2026, Windows and Eclipse Temurin JDK 17.0.16 with JavaFX 17.0.20 and Maven 3.9.12 ran the full clean verification build. The command ran from a populated Maven cache in offline mode. JUnit 5.10.1 ran **94 tests in 12 suites**, with zero failures, errors or skips. **49 functional cases** passed across JUnit and application-level checks. These case counts group the detailed scenarios and are distinct from the JUnit invocation count.
+On November 28, 2026, Windows and Eclipse Temurin JDK 17.0.16 with JavaFX 17.0.20 and Maven 3.9.12 ran the full clean verification build. The command ran from a populated Maven cache in offline mode. JUnit 5.10.1 ran **94 tests in 12 suites**, with zero failures, errors or skips. **50 functional cases** passed across JUnit and application-level checks. These case counts group the detailed scenarios and are distinct from the JUnit invocation count.
 
-The [Ubuntu GitHub Actions run](https://github.com/isad07/JWToffline/actions/runs/42514167679) succeeded on the tested prototype baseline `122f807`. JaCoCo 0.8.12 recorded the following Windows build coverage.
+The [Ubuntu GitHub Actions run](https://github.com/isad07/JWToffline/actions/runs/46209789509) succeeded on the corrected prototype commit `389c5d3`. JaCoCo 0.8.12 recorded the following Windows build coverage.
 
 | Package | Covered / executable lines | Line coverage |
 | --- | ---: | ---: |
 | core | 215 / 220 | 97.73% |
 | workspace | 134 / 143 | 93.71% |
-| ui | 0 / 452 | 0.00% |
-| JWTOffline | 349 / 815 | 42.82% |
+| ui | 0 / 460 | 0.00% |
+| JWTOffline | 349 / 823 | 42.41% |
 
-The separate JavaFX application checks are outside Maven's JaCoCo run. The app completed its core workflow with JVM socket access blocked. Physical network disconnection, macOS interaction, the group usability study and full accessibility assessment remain open. The Windows keyboard sample identified a Home history action that Enter did not activate.
+TC-062 verified the Home history correction on Windows. Enter opened Decode with the exact selected token, and the double-click action also passed. The separate JavaFX checks are outside Maven's JaCoCo run. The app completed its core workflow with JVM socket access blocked. Physical network disconnection, macOS interaction, the group usability study and full accessibility assessment remain open.
 
 ### JUnit suite inventory
 
@@ -44,6 +44,8 @@ The separate JavaFX application checks are outside Maven's JaCoCo run. The app c
 ### Defect and gap follow-up
 
 - **D-01.** Huge JSON exponents previously escaped JSON error handling. TC-053 reproduced the problematic input and confirmed it is reported as invalid JSON.
+
+- **D-02.** Enter left the user on Home when a recent token was selected. TC-062 reproduced the defect on the original build and confirmed Enter opens Decode with the exact selected token after the fix.
 
 - **G-1.** Signing-algorithm coverage omitted signature length. TC-009 checks the encoded length in JUnit and on the Decode screen.
 
@@ -919,7 +921,7 @@ The separate JavaFX application checks are outside Maven's JaCoCo run. The app c
     1. GitHub Actions runs mvn -B verify on ubuntu-latest with Temurin 17.
 
 - **Expected** Build succeeds and the JaCoCo report is uploaded.
-- **Actual** Linked GitHub Actions run succeeded on Ubuntu with Temurin 17 for prototype commit 122f807.
+- **Actual** Linked GitHub Actions run succeeded on Ubuntu with Temurin 17 for prototype commit 389c5d3.
 - **Priority** Medium
 
 ### TC-055 App runs on Windows and macOS
@@ -976,10 +978,10 @@ The separate JavaFX application checks are outside Maven's JaCoCo run. The app c
 
     1. Use Tab, Shift+Tab, Enter, and Space to decode, encode, verify, and save.
     2. Check text contrast of banners with a contrast checker.
-    3. Focus the Home history list, select a row and activate it from the keyboard.
+    3. Focus Recent tokens on Home, select a row and press Enter.
 
 - **Expected** Every action is reachable by keyboard. Text meets WCAG AA. Status banners use words, not only color.
-- **Actual** Tab, Shift+Tab and Space operated the sidebar. The Home key selected a recent token, and Enter left it on Home. Status text was visible, and success, error and warning banner contrast ratios were 4.70:1, 5.72:1 and 5.82:1. Full keyboard and WCAG assessment remains open.
+- **Actual** Tab, Shift+Tab and Space operated the sidebar. Enter reopened the selected recent token in Decode on the corrected build (TC-062). Success, error and warning banners used words and had contrast ratios of 4.70:1, 5.72:1 and 5.82:1. Full keyboard and WCAG assessment remains open.
 - **Priority** Low
 
 ### TC-059 Failed workspace writes preserve state and permit retry
@@ -1022,3 +1024,20 @@ The separate JavaFX application checks are outside Maven's JaCoCo run. The app c
 - **Actual** With malformed workspace JSON, Home opened and Workspace showed an empty list and a readable warning. The corrupt copy was retained.
 - **Status** Pass
 - **Priority** High
+
+### TC-062 Reopen a recent token using Enter
+
+- **Requirement(s)** FR-21, NFR-8
+- **Type** JavaFX keyboard regression
+- **Automated by** Separate JavaFX control check
+- **Preconditions** Open the Windows app with a sample token in Home history. Focus the Recent tokens list.
+- **Steps**
+
+    1. With no row selected, press Enter.
+    2. Select a row with the keyboard and press Enter. Compare the Decode input with the selected token.
+    3. Return to Home and double-click a history row.
+
+- **Expected** Enter with no selection keeps Home open. Enter on a selected row and double-click both load the corresponding token in Decode.
+- **Actual** On the original build, pressing Enter with a token selected left Home open. On the corrected build, Enter opened Decode with the exact selected token. Enter with no selection kept Home open, and double-click opened the selected token in Decode.
+- **Status** Pass
+- **Priority** Medium

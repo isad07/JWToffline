@@ -1,5 +1,5 @@
 # JWTOffline requirements and traceability
-This iteration retains 23 functional and eight non-functional requirements. ITR2.1 gaps G-1, G-2 and G-4 informed the refinements to signature-length reporting, JSON error positions and workspace warnings. The prototype also preserves previously saved state when a write fails.
+This iteration retains 23 functional and eight non-functional requirements. ITR2.1 gaps G-1, G-2 and G-4 informed the refinements to signature-length reporting, JSON error positions and workspace warnings. The corrected edition adds keyboard activation for Home history (FR-21, NFR-8).
 ## Functional requirements
 | ID | Priority | Story | Use case | Requirement |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ This iteration retains 23 functional and eight non-functional requirements. ITR2
 | FR-18 | Medium | US-4.2 | UC7 | List saved tokens with algorithm, time-claim status and save time. Filter by label without case sensitivity. |
 | FR-19 | Low | US-4.3 | UC6 | Rename or delete the selected saved token. |
 | FR-20 | Medium | US-4.2 | UC7 | Open a saved token in Decode by double-clicking its row or using Open in decoder. |
-| FR-21 | Low | US-4.4 | UC8 | Keep up to 20 distinct recently decoded, generated or successfully verified tokens in the session, newest first. |
+| FR-21 | Low | US-4.4 | UC8 | Keep up to 20 distinct recently decoded, generated or successfully verified tokens in the session, newest first. Reopen a selected token with Enter or a double-click. |
 | FR-22 | Medium | US-4.5 | UC6 | Save tokens in a local file and reload them. Warn when a workspace file cannot be read. Preserve the prior state after a failed write. |
 | FR-23 | High | US-5.1 | UC1-UC8 | Provide side navigation among all five screens in one window and retain screen input during navigation. |
 
@@ -67,12 +67,12 @@ This iteration retains 23 functional and eight non-functional requirements. ITR2
 - **US-4.1 (Developer).** Save a useful decoded token with a label. The saved token appears in Workspace with the chosen label.
 - **US-4.2 (Developer).** Find and reopen saved tokens. A case-insensitive label filter narrows the list. Double-click and Open in decoder load the selected token.
 - **US-4.3 (Developer).** Rename or delete saved tokens. Workspace updates the selected entry and persists the change.
-- **US-4.4 (Developer).** Return to recent tokens during the same session. Home keeps the latest 20 distinct tokens and opens a selected item in Decode.
+- **US-4.4 (Developer).** Return to recent tokens during the same session. Home keeps the latest 20 distinct tokens. Pressing Enter on a selected item or double-clicking it opens it in Decode.
 - **US-4.5 (Developer).** Retain a workspace after closing the app. Saved entries reload on startup, corrupt data raises a warning, and a failed write leaves the previous saved state intact.
 - **US-5.1 (Developer).** Move between tools in one window. The sidebar opens all five screens and ordinary navigation preserves draft input.
 - **UC6 Manage workspace.** The user saves a decoded token with a label or selects a saved row to rename or delete. The change persists locally. Failed writes surface an error and preserve existing state.
 - **UC7 Search and open saved token.** The user filters Workspace by label and reopens a matching row in Decode. An empty match produces an empty table.
-- **UC8 View recent history.** The user opens Home to see recent distinct tokens. A double-click reopens a token in Decode. A new session starts with empty history.
+- **UC8 View recent history.** The user opens Home to see recent distinct tokens. With the list focused, the user selects a token and presses Enter to reopen it in Decode. Double-clicking a token also opens it. A new session starts with empty history.
 
 ## Traceability
 The [traceability matrix](traceability-matrix.csv) maps all 31 requirements to the affected prototype features and [test cases](test-cases.md).
