@@ -1,5 +1,5 @@
 # JWTOffline requirements and traceability
-This iteration retains 23 functional and eight non-functional requirements. ITR2.1 gaps G-1, G-2 and G-4 informed the refinements to signature-length reporting, JSON error positions and workspace warnings. The corrected edition adds keyboard activation for Home history (FR-21, NFR-8).
+This iteration retains 23 functional requirements and adds a workspace capacity target to the eight existing non-functional requirements. The corrected edition adds keyboard activation for Home history (FR-21, NFR-8).
 ## Functional requirements
 | ID | Priority | Story | Use case | Requirement |
 | --- | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ This iteration retains 23 functional and eight non-functional requirements. ITR2
 | NFR-6 | Portability | Run on Windows, macOS and Linux with JDK 17 or newer. Application logic and runtime libraries use Java, with JavaFX providing platform-specific UI components. |
 | NFR-7 | Maintainability | Separate core and workspace logic from JavaFX and keep storage behind an interface. Aim for at least 80% line coverage in each of the core and workspace packages. |
 | NFR-8 | Accessibility | Make actions keyboard reachable and text meet WCAG AA contrast. Convey status in words as well as color. |
+| NFR-9 | Workspace capacity | Support 1,000 saved demo-sized JWTs in a single-user workspace. In the local repository benchmark, target median reload and persisted rename below 500 ms each and label search below 100 ms. Preserve saved records across reload. |
 
 ## User stories and use cases
 
@@ -74,5 +75,15 @@ This iteration retains 23 functional and eight non-functional requirements. ITR2
 - **UC7 Search and open saved token.** The user filters Workspace by label and reopens a matching row in Decode. An empty match produces an empty table.
 - **UC8 View recent history.** The user opens Home to see recent distinct tokens. With the list focused, the user selects a token and presses Enter to reopen it in Decode. Double-clicking a token also opens it. A new session starts with empty history.
 
+## Teammate input from the prior iteration
+
+[Osmond's merged ITR2.1 update](https://github.com/isad07/JWToffline/pull/3) records changes to the test plan and identifies manual UI checks that were still open.
+
+| Topic | Recorded test note | Deliverable 2.2 response |
+| --- | --- | --- |
+| Signature length | The prior test plan checked the description in code and left screen rendering for manual validation. | FR-7 and TC-009 document the encoded character count and what the Decode view displayed. |
+| JSON error location | The updated tests checked line and column information for malformed header or payload JSON. | FR-9 and TC-021 document error positions and the empty output observed in Encode. |
+| Workspace recovery | The updated plan recorded rollback, retry and first-launch warnings, with manual UI validation still open. | FR-22 and TC-059 to TC-061 separate persistence checks from the observed Workspace warning. |
+
 ## Traceability
-The [traceability matrix](traceability-matrix.csv) maps all 31 requirements to the affected prototype features and [test cases](test-cases.md).
+The [traceability matrix](traceability-matrix.csv) maps all 32 requirements to the affected prototype features and [test cases](test-cases.md).

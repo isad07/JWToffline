@@ -11,7 +11,7 @@ JUnit covers the core and workspace logic, including fixed-input JWT cases, RSA 
 
 ## Execution evidence
 
-On November 28, 2026, Windows and Eclipse Temurin JDK 17.0.16 with JavaFX 17.0.20 and Maven 3.9.12 ran the full clean verification build. The command ran from a populated Maven cache in offline mode. JUnit 5.10.1 ran **94 tests in 12 suites**, with zero failures, errors or skips. **50 functional cases** passed across JUnit and application-level checks. These case counts group the detailed scenarios and are distinct from the JUnit invocation count.
+On November 28, 2026, Windows and Eclipse Temurin JDK 17.0.16 with JavaFX 17.0.20 and Maven 3.9.12 ran the full clean verification build. The command ran from a populated Maven cache in offline mode. JUnit 5.10.1 ran **94 tests in 12 suites**, with zero failures, errors or skips. **51 functional cases** passed across JUnit and application-level checks. These case counts group the detailed scenarios and are distinct from the JUnit invocation count.
 
 The [Ubuntu GitHub Actions run](https://github.com/isad07/JWToffline/actions/runs/46209789509) succeeded on the corrected prototype commit `389c5d3`. JaCoCo 0.8.12 recorded the following Windows build coverage.
 
@@ -23,6 +23,15 @@ The [Ubuntu GitHub Actions run](https://github.com/isad07/JWToffline/actions/run
 | JWTOffline | 349 / 823 | 42.41% |
 
 TC-062 verified the Home history correction on Windows. Enter opened Decode with the exact selected token, and the double-click action also passed. The separate JavaFX checks are outside Maven's JaCoCo run. The app completed its core workflow with JVM socket access blocked. Physical network disconnection, macOS interaction, the group usability study and full accessibility assessment remain open.
+
+### Workspace capacity benchmark
+
+TC-063 measured repository operations with synthetic demo-sized tokens. Each median is based on 11 timed runs after three warm-ups. JavaFX rendering and larger workspaces were outside the benchmark.
+
+| Saved records | Fixture bytes | Reload (ms) | Label search (ms) | Persisted rename (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 39591 | 0.73 | 0.04 | 1.97 |
+| 1000 | 397881 | 2.82 | 0.23 | 4.56 |
 
 ### JUnit suite inventory
 
@@ -1039,5 +1048,22 @@ TC-062 verified the Home history correction on Windows. Enter opened Decode with
 
 - **Expected** Enter with no selection keeps Home open. Enter on a selected row and double-click both load the corresponding token in Decode.
 - **Actual** On the original build, pressing Enter with a token selected left Home open. On the corrected build, Enter opened Decode with the exact selected token. Enter with no selection kept Home open, and double-click opened the selected token in Decode.
+- **Status** Pass
+- **Priority** Medium
+
+### TC-063 Reload and edit a workspace of 1,000 records
+
+- **Requirement(s)** FR-18, FR-22, NFR-9
+- **Type** Repository benchmark
+- **Automated by** Separate Java workspace benchmark
+- **Preconditions** Windows with JDK 17 and the built app. Create temporary JSON workspaces with 100 and 1,000 uniquely labeled, timestamped demo JWT records. Every tenth label starts with Target.
+- **Steps**
+
+    1. Warm up three times, then time 11 reload, label-search and persisted-rename cycles for each file.
+    2. Check row counts, newest-first order and the exact case-insensitive filter results. Reopen after each rename.
+    3. Save and delete one additional token and reopen the file after each change.
+
+- **Expected** At 1,000 rows, median reload and persisted rename each take under 500 ms and median search takes under 100 ms. Filtering returns 10 or 100 rows as appropriate. Save, rename and delete persist with the expected counts.
+- **Actual** At 100 records, median reload was 0.73 ms, filtering was 0.04 ms and persisted rename was 1.97 ms. At 1,000 records, median reload was 2.82 ms, filtering was 0.23 ms and persisted rename was 4.56 ms. Both files reopened with the expected counts and saved changes. The filter returned 10 and 100 matching rows respectively.
 - **Status** Pass
 - **Priority** Medium

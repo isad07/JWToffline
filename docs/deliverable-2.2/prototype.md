@@ -10,6 +10,12 @@
 
 The five screens share one JavaFX window. Core JWT logic handles JSON, encoding, decoding, claims and signatures. The Workspace uses a local JSON file behind a repository interface, and Home history remains in memory for the session.
 
+## Preliminary workspace data store
+
+On first launch, JWTOffline creates `~/.jwtoffline/workspace.json` and seeds three demo tokens. Each JSON record contains an ID, label, compact JWT and ISO 8601 save timestamp. The file serves as the prototype's preliminary data store. Workspace loads the records for listing and filtering, and writes a replacement file after each save, rename or delete.
+
+TC-040 and TC-043 verify persistence across reload and restart. TC-059 and TC-061 cover failed writes and corrupt data. TC-063 checks that a 1,000-record workspace remains searchable and keeps changes across reload. See the [test results](test-cases.md#workspace-capacity-benchmark).
+
 ## JavaFX screenshots
 
 The images were captured from the running JavaFX app on Windows at 1100 × 720 using the bundled sample tokens and a generated demo token.
