@@ -8,7 +8,7 @@ JWTOffline lets developers inspect token headers and claims, create signed token
 
 ## Features
 
-| Feature | Status (ITR2.1) |
+| Feature | Status (ITR2.2) |
 |---------|---------------------------|
 | **Decode**: header, payload, readable exp/iat/nbf, expired banner | Working |
 | **Encode**: build and sign with HS256/384/512 and RS256/384/512 | Working |
@@ -16,11 +16,11 @@ JWTOffline lets developers inspect token headers and claims, create signed token
 | **Workspace**: save, label, search, rename, delete tokens | Working, saved to `~/.jwtoffline/workspace.json` |
 | **History**: recent tokens on the Home screen | Working (session only) |
 | **RSA keys**: PKCS#1, PKCS#8 private keys and SPKI public keys (unencrypted PEM) | Working |
-| Syntax highlighting, keyboard shortcuts | Planned for Iteration 2.2 |
+| **Input and storage errors**: JSON error positions, workspace recovery warnings and safe retry | Working |
 
 ## Running the prototype
 
-You need JDK 17+ and Maven.
+Use JDK 17 and Maven for the build and JaCoCo report.
 
 ```
 mvn javafx:run      # start the app
@@ -29,9 +29,9 @@ mvn clean verify    # clean build, tests, coverage report, and JAR
 ```
 
 Sample tokens in the Workspace are signed with the secret `jwtoffline-demo-secret`, so you can try Verify straight away.
-The workspace is kept in `~/.jwtoffline/workspace.json`; delete that file to start fresh.
+The workspace is kept in `~/.jwtoffline/workspace.json`. Save a backup before resetting or replacing it.
 
-The test plan, traceability matrix, and all test cases are in [docs/deliverable-2.1](docs/deliverable-2.1/).
+The [Deliverable 2.2 documentation](docs/README.md#deliverable-22) includes the combined report, user manual, requirements, traceability matrix, test results and actual JavaFX screenshots.
 
 ## Tech Stack
 

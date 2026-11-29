@@ -1,5 +1,14 @@
 # Documentation
 
+## Deliverable 2.2
+
+- [Combined submission PDF](deliverable-2.2/Deliverable_2_2_JWTOffline.pdf)
+- [Requirements and user stories](deliverable-2.2/requirements.md)
+- [Test plan, results and detailed test cases](deliverable-2.2/test-cases.md)
+- [Traceability matrix (CSV)](deliverable-2.2/traceability-matrix.csv)
+- [User manual](deliverable-2.2/user-manual.md)
+- [Prototype overview and JavaFX screenshots](deliverable-2.2/prototype.md)
+
 ## Deliverable 2.1
 
 - [Report](deliverable-2.1/Deliverable_2_1_JWTOffline.pdf)

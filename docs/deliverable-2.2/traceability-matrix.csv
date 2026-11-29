@@ -1,0 +1,32 @@
+Requirement,User story,Use case,Prototype feature,Test cases
+FR-1,US-1.1,UC1,Decode input,TC-002
+FR-2,US-1.1,UC1,Decode parser,TC-001
+FR-3,US-1.1,UC1,Decode JSON panes,TC-001 TC-003 TC-008
+FR-4,US-1.4,UC1,Decode and Verify errors,TC-004 TC-005 TC-006 TC-007 TC-016 TC-031 TC-052 TC-053
+FR-5,US-1.3,UC2,Decode time table,TC-015 TC-016
+FR-6,US-1.3,UC2,Decode status banner,TC-011 TC-012 TC-013 TC-014 TC-017
+FR-7,US-1.2,UC1,Decode signature line,TC-009
+FR-8,US-1.2 / US-2.3,UC1 / UC3,Decode and Encode copy buttons,TC-010
+FR-9,US-2.1,UC3,Encode validation banner,TC-021
+FR-10,US-2.2,UC3 / UC4,Encode algorithm picker,TC-019 TC-020
+FR-11,US-2.2,UC3 / UC4,Encode signing and output,TC-018 TC-020 TC-022 TC-023 TC-024
+FR-12,US-2.3,UC3,Encode to Decode,TC-025
+FR-13,US-3.1,UC5,Verify HMAC,TC-026 TC-027 TC-028
+FR-14,US-3.2,UC5,Verify RSA,TC-020 TC-029
+FR-15,US-3.3,UC5,Verify result banner,TC-027 TC-030 TC-031 TC-032
+FR-16,US-3.1,UC1 / UC5,Decode to Verify,TC-033
+FR-17,US-4.1,UC6,Decode save dialog,TC-034 TC-037
+FR-18,US-4.2,UC7,Workspace list and search,TC-035 TC-038
+FR-19,US-4.3,UC6,Workspace row actions,TC-036
+FR-20,US-4.2,UC7,Workspace to Decode,TC-038
+FR-21,US-4.4,UC8,Home recent list,TC-039
+FR-22,US-4.5,UC6,Workspace file and warning,TC-040 TC-041 TC-042 TC-043 TC-059 TC-060 TC-061
+FR-23,US-5.1,UC1-UC8,Sidebar and persistent views,TC-044
+NFR-1,,,"Offline processing, workspace storage",TC-045 TC-046 TC-047
+NFR-2,,,"Decode, Verify, Home startup",TC-048 TC-049 TC-050
+NFR-3,,,Home and Decode,TC-051
+NFR-4,,,Encode and Verify algorithm handling,TC-019 TC-028 TC-030
+NFR-5,,,Input validation and workspace recovery,TC-042 TC-052 TC-053 TC-059 TC-060 TC-061
+NFR-6,,,"JavaFX, Maven, Java runtime",TC-054 TC-055
+NFR-7,,,"Core, workspace, JavaFX packages",TC-056 TC-057
+NFR-8,,,"Navigation, form actions, status banners",TC-058
