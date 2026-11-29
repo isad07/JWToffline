@@ -5,6 +5,8 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
@@ -27,9 +29,13 @@ class HomeView extends VBox {
         recentList.setPlaceholder(new Label("Tokens you decode or create show up here."));
         recentList.setPrefHeight(220);
         recentList.setOnMouseClicked(e -> {
-            String selected = recentList.getSelectionModel().getSelectedItem();
-            if (e.getClickCount() == 2 && selected != null) {
-                ctx.navigator().openInDecoder(selected);
+            if (e.getClickCount() == 2) {
+                openSelectedToken();
+            }
+        });
+        recentList.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == KeyCode.ENTER && openSelectedToken()) {
+                e.consume();
             }
         });
         VBox.setVgrow(recentList, Priority.ALWAYS);
@@ -39,6 +45,15 @@ class HomeView extends VBox {
                 cards,
                 Ui.sectionLabel("Recent tokens"),
                 recentList);
+    }
+
+    private boolean openSelectedToken() {
+        String selected = recentList.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            return false;
+        }
+        ctx.navigator().openInDecoder(selected);
+        return true;
     }
 
     private VBox card(String heading, String body, Screen target) {
