@@ -3,7 +3,7 @@
 ## Install and start
 
 1. Install JDK 17 and Apache Maven. Check that `java -version` and `mvn -version` work in your terminal and that Maven is using Java 17.
-2. Clone `https://github.com/isad07/JWToffline.git`, enter the `JWToffline` folder, and run `git checkout main` to use the corrected Deliverable 2.2 build.
+2. Clone `https://github.com/isad07/JWToffline.git`, enter the `JWToffline` folder, and run `git checkout ITR2.2` to use the corrected Deliverable 2.2 build.
 3. Run `mvn javafx:run`. The first Maven run downloads the dependencies. The app processes tokens locally once it opens.
 4. To run the tests and build the JAR, use `mvn clean verify`. Open `target/site/jacoco/index.html` for line coverage.
 
